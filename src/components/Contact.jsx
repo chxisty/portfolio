@@ -5,6 +5,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 const Contact = () => {
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
   const emailAddress = 'christymarryageorge@gmail.com';
@@ -15,13 +16,45 @@ const Contact = () => {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 4000);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/christymarryageorge@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New Portfolio Message from ${formData.name}`
+        })
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        // Fallback: open pre-filled Gmail compose
+        window.open(
+          `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${encodeURIComponent('Portfolio Message from ' + formData.name)}&body=${encodeURIComponent(formData.message + '\n\nSender Email: ' + formData.email)}`,
+          '_blank'
+        );
+        setSubmitted(true);
+      }
+    } catch (error) {
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${encodeURIComponent('Portfolio Message from ' + formData.name)}&body=${encodeURIComponent(formData.message + '\n\nSender Email: ' + formData.email)}`,
+        '_blank'
+      );
+      setSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -151,8 +184,8 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <button type="submit" className="shimmer-btn" style={{ width: '100%', justifyContent: 'center' }}>
-                <Send size={18} /> Send Message
+              <button type="submit" disabled={isSubmitting} className="shimmer-btn" style={{ width: '100%', justifyContent: 'center', opacity: isSubmitting ? 0.7 : 1 }}>
+                <Send size={18} /> {isSubmitting ? 'Sending Message...' : 'Send Message'}
               </button>
             </form>
           )}
