@@ -1,6 +1,7 @@
 import React from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import { Sparkles, Award, ShieldAlert } from 'lucide-react';
+import profileImg from '../assets/profile.jpg';
 
 const Hero = () => {
   return (
@@ -80,7 +81,7 @@ const Hero = () => {
 
         <div className="hero-avatar-frame">
           <div className="hero-image-wrapper">
-            <img src="https://github.com/christymarrya.png" alt="Christy Marrya George" />
+            <img src={profileImg} alt="Christy Marrya George" />
           </div>
         </div>
       </div>
