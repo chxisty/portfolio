@@ -49,8 +49,11 @@ const Hero = () => {
             <FaGithub size={17} /> GitHub
           </a>
           <a
-            href="mailto:christymarryageorge@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=christymarryageorge@gmail.com"
+            target="_blank"
+            rel="noreferrer"
             className="shimmer-btn shimmer-btn-secondary"
+            title="Compose Email in Gmail"
           >
             <FaEnvelope size={17} /> Email
           </a>

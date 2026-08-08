@@ -45,14 +45,26 @@ const Contact = () => {
                 <span>Email</span>
                 <strong>{emailAddress}</strong>
               </div>
-              <button
-                className="copy-btn"
-                onClick={handleCopyEmail}
-                title="Copy Email Address"
-              >
-                {copied ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
-                {copied ? ' Copied!' : ' Copy'}
-              </button>
+              <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=christymarryageorge@gmail.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="copy-btn"
+                  style={{ textDecoration: 'none', color: 'var(--text-main)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                  title="Compose Email in Gmail"
+                >
+                  <Mail size={13} /> Email
+                </a>
+                <button
+                  className="copy-btn"
+                  onClick={handleCopyEmail}
+                  title="Copy Email Address"
+                >
+                  {copied ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
+                  {copied ? ' Copied' : ' Copy'}
+                </button>
+              </div>
             </div>
 
             <div className="glass-card contact-info-item">
