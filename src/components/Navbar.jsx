@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Menu, X } from 'lucide-react';
+import logoImg from '../assets/logo.jpg';
 
 const Navbar = ({ theme, toggleTheme }) => {
   const [activeSection, setActiveSection] = useState('about');
@@ -39,8 +40,21 @@ const Navbar = ({ theme, toggleTheme }) => {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <a href="#" className="nav-logo">
-          Christy<span>.</span>
+        <a href="#" className="nav-logo" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}>
+          <img
+            src={logoImg}
+            alt="CMG Logo"
+            style={{
+              height: '36px',
+              width: 'auto',
+              borderRadius: '8px',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)'
+            }}
+          />
+          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.2rem', color: 'var(--text-main)' }}>
+            Christy<span style={{ color: 'var(--accent-cyan)' }}>.</span>
+          </span>
         </a>
 
         <div className="nav-right-group">
