@@ -61,7 +61,7 @@ const Contact = () => {
               </div>
               <div className="contact-details">
                 <span>Location</span>
-                <strong>Chengannur, Kerala, India</strong>
+                <strong>Haripad, Alappuzha, Kerala, India</strong>
               </div>
             </div>
           </div>
