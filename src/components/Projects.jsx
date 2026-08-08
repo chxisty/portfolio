@@ -11,7 +11,7 @@ const Projects = () => {
       description:
         'Architected an autonomous multi-agent AI engine for automated internship discovery and matching. Integrated PDF Resume Parsing, Retrieval-Augmented Generation (RAG), and Gemini AI for personalized candidate scoring and cover letter generation.',
       tech: ['FastAPI', 'Gemini AI', 'RAG', 'PostgreSQL', 'Docker', 'Supabase'],
-      link: 'https://github.com/christymarrya',
+      link: 'https://github.com/chxisty',
     },
     {
       num: '02',
@@ -21,7 +21,7 @@ const Projects = () => {
       description:
         'Engineered an industrial AI analytics suite for real-time machinery health monitoring and predictive anomaly detection. Built high-throughput FastAPI backend pipelines paired with an interactive Next.js dashboard. Awarded 3rd Prize at the Industrial Innovation Hackathon.',
       tech: ['FastAPI', 'Next.js', 'Pandas', 'Scikit-Learn', 'IoT Analytics'],
-      link: 'https://github.com/christymarrya',
+      link: 'https://github.com/chxisty',
       badge: '3rd Place Hackathon Winner',
     },
     {
@@ -32,7 +32,7 @@ const Projects = () => {
       description:
         'Developed a Deep Convolutional Neural Network (CNN) for facial emotion recognition in real-time video streams. Optimized inference speed with OpenCV for Human-Computer Interaction (HCI) applications.',
       tech: ['Python', 'OpenCV', 'TensorFlow', 'CNN', 'HCI'],
-      link: 'https://github.com/christymarrya',
+      link: 'https://github.com/chxisty',
     },
   ];
 

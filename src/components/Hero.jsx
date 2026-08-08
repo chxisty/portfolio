@@ -41,7 +41,7 @@ const Hero = () => {
             <FaLinkedin size={17} /> LinkedIn
           </a>
           <a
-            href="https://github.com/christymarrya"
+            href="https://github.com/chxisty"
             target="_blank"
             rel="noreferrer"
             className="shimmer-btn shimmer-btn-secondary"
