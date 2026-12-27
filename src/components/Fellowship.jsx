@@ -4,18 +4,13 @@ import {
   Calendar,
   Clock,
   BadgeCheck,
-  MapPin,
-  ArrowUpRight,
   Copy,
   Check,
   Layers,
-  FolderGit2,
+  Briefcase,
+  ArrowUpRight,
 } from 'lucide-react';
-import {
-  FELLOWSHIP_INFO,
-  JOURNEY_MODULES,
-  JOURNEY_STATUS_META,
-} from '../data/fellowship';
+import { FELLOWSHIP_INFO } from '../data/fellowship';
 
 const Fellowship = () => {
   const [copiedId, setCopiedId] = useState(false);
@@ -46,11 +41,8 @@ const Fellowship = () => {
           <div>
             <div className="fellowship-badge-row">
               <span className="fellowship-highlight-badge">
-                <Award size={15} aria-hidden="true" />
+                <Award size={14} aria-hidden="true" />
                 {FELLOWSHIP_INFO.badge}
-              </span>
-              <span className="pill-tag fellowship-gcc-pill">
-                GCC Talent Track
               </span>
             </div>
 
@@ -58,7 +50,6 @@ const Fellowship = () => {
               {FELLOWSHIP_INFO.title}
               <span className="fellowship-org"> — {FELLOWSHIP_INFO.organization}</span>
             </h3>
-            <p className="fellowship-cohort-note">{FELLOWSHIP_INFO.cohortNote}</p>
           </div>
 
           <button
@@ -95,69 +86,19 @@ const Fellowship = () => {
           <div className="fellowship-meta-item">
             <Clock size={17} aria-hidden="true" />
             <div>
-              <span>Programme Format</span>
+              <span>Programme</span>
               <strong>{FELLOWSHIP_INFO.duration}</strong>
-            </div>
-          </div>
-
-          <div className="fellowship-meta-item">
-            <MapPin size={17} aria-hidden="true" />
-            <div>
-              <span>Immersion</span>
-              <strong>{FELLOWSHIP_INFO.immersion}</strong>
-            </div>
-          </div>
-
-          <div className="fellowship-meta-item">
-            <Award size={17} aria-hidden="true" />
-            <div>
-              <span>Selection</span>
-              <strong>1 of 100 Fellows Nationwide</strong>
             </div>
           </div>
         </div>
 
         <p className="fellowship-description">{FELLOWSHIP_INFO.description}</p>
 
-        {/* Honest 7-Module Progress Track */}
-        <div className="fellowship-progress-panel">
-          <div className="fellowship-progress-header">
-            <span className="fellowship-subheading">Curriculum Progress</span>
-            <a href="#journey" className="fellowship-jump-link">
-              View full 7-module breakdown
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div
-            className="fellowship-track"
-            role="list"
-            aria-label="Fellowship module status overview"
-          >
-            {JOURNEY_MODULES.map((mod) => {
-              const statusMeta = JOURNEY_STATUS_META[mod.status];
-              return (
-                <a
-                  key={mod.id}
-                  href={`#journey-${mod.id}`}
-                  role="listitem"
-                  className={`track-step ${statusMeta.className}`}
-                  title={`Module ${mod.number}: ${mod.title} (${statusMeta.label})`}
-                >
-                  <span className="track-bar" aria-hidden="true" />
-                  <span className="track-num">M{mod.number}</span>
-                  <span className="track-state">{statusMeta.label}</span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
         <div className="fellowship-bottom-grid">
           <div className="fellowship-subpanel">
             <h4 className="fellowship-subheading">
-              <Layers size={15} aria-hidden="true" />
-              Technical Focus Areas
+              <Layers size={14} aria-hidden="true" />
+              Key Focus Areas
             </h4>
             <div className="fellowship-tags">
               {FELLOWSHIP_INFO.focusAreas.map((area) => (
@@ -170,15 +111,22 @@ const Fellowship = () => {
 
           <div className="fellowship-subpanel">
             <h4 className="fellowship-subheading">
-              <FolderGit2 size={15} aria-hidden="true" />
-              Practical Projects &amp; Evaluations
+              <Briefcase size={14} aria-hidden="true" />
+              Practical Work
             </h4>
             <ul className="fellowship-project-list">
-              {FELLOWSHIP_INFO.practicalProjects.map((item) => (
+              {FELLOWSHIP_INFO.practicalWork.map((item) => (
                 <li key={item.name}>
                   <a href={item.href} className="fellowship-project-link">
-                    <span className="fellowship-project-name">{item.name}</span>
-                    <span className="fellowship-project-tag">{item.tag}</span>
+                    <div className="fellowship-project-copy">
+                      <span className="fellowship-project-name">{item.name}</span>
+                      <span className="fellowship-project-summary">{item.summary}</span>
+                    </div>
+                    <ArrowUpRight
+                      size={16}
+                      className="fellowship-project-arrow"
+                      aria-hidden="true"
+                    />
                   </a>
                 </li>
               ))}

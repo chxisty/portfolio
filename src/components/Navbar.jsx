@@ -6,7 +6,6 @@ import { RESUME_PATH, RESUME_FILENAME, handleResumeDownload } from '../utils/res
 const NAV_LINKS = [
   { name: 'About', href: '#about' },
   { name: 'Fellowship', href: '#fellowship' },
-  { name: 'Journey', href: '#journey' },
   { name: 'Projects', href: '#projects' },
   { name: 'Skills', href: '#skills' },
   { name: 'Experience', href: '#experience' },
