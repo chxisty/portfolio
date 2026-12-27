@@ -689,6 +689,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   justify-content: center;
   align-items: center;
+  padding-bottom: 1rem;
 }
 
 .hero-avatar-frame {
@@ -753,6 +754,35 @@ h1, h2, h3, h4, h5, h6 {
   bottom: 1.5rem;
   left: -1rem;
   animation-delay: -2.5s;
+}
+
+.floating-badge.badge-fellowship {
+  bottom: -2.35rem;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% + 1rem);
+  border-color: rgba(34, 211, 238, 0.32);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24), 0 0 22px rgba(6, 182, 212, 0.16);
+  animation-duration: 5.5s;
+  animation-delay: -1.2s;
+}
+
+.badge-icon-fellowship {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.22));
+  border-color: rgba(34, 211, 238, 0.38);
+  color: var(--accent-cyan);
+}
+
+[data-theme='light'] .floating-badge.badge-fellowship {
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1), 0 0 20px rgba(2, 132, 199, 0.12);
+}
+
+[data-theme='light'] .badge-icon-fellowship {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(37, 99, 235, 0.14));
+  border-color: rgba(2, 132, 199, 0.32);
 }
 
 .badge-icon {
@@ -2190,6 +2220,10 @@ h1, h2, h3, h4, h5, h6 {
     left: 0.25rem;
   }
 
+  .floating-badge.badge-fellowship {
+    bottom: -2.25rem;
+  }
+
   .split-section,
   .contact-grid,
   .fellowship-bottom-grid,
@@ -2294,8 +2328,43 @@ h1, h2, h3, h4, h5, h6 {
     padding: 1.45rem;
   }
 
+  .hero-image-container {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 0;
+  }
+
+  .hero-avatar-frame {
+    margin-bottom: 0.5rem;
+  }
+
   .floating-badge {
-    display: none;
+    position: static;
+    width: 100%;
+    max-width: 340px;
+    animation: none;
+    margin-inline: auto;
+  }
+
+  .floating-badge.badge-top {
+    order: 2;
+  }
+
+  .floating-badge.badge-bottom {
+    order: 3;
+  }
+
+  .floating-badge.badge-fellowship {
+    order: 1;
+    max-width: 340px;
+  }
+
+  .badge-text {
+    text-align: left;
+  }
+
+  .badge-text strong {
+    white-space: normal;
   }
 
   .resume-toast {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import { Sparkles, Download, Award, ShieldAlert, Cpu, Workflow, Layers, Code2 } from 'lucide-react';
+import { Sparkles, Download, Award, ShieldAlert, GraduationCap, Cpu, Workflow, Layers, Code2 } from 'lucide-react';
 import profileImg from '../assets/profile.jpg';
 import { RESUME_PATH, RESUME_FILENAME, handleResumeDownload } from '../utils/resume';
 
@@ -115,6 +115,16 @@ const Hero = ({ onResumeMissing }) => {
               src={profileImg}
               alt="Portrait of Christy Marrya George, Generative AI Engineer and Developer"
             />
+          </div>
+        </div>
+
+        <div className="floating-badge badge-fellowship">
+          <div className="badge-icon badge-icon-fellowship">
+            <GraduationCap size={19} aria-hidden="true" />
+          </div>
+          <div className="badge-text">
+            <span>Fellowship</span>
+            <strong>GenAI Nexus Fellow · Cohort 2026</strong>
           </div>
         </div>
       </div>
