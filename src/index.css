@@ -2293,12 +2293,6 @@ h1, h2, h3, h4, h5, h6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .fellowship-project-link {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.2rem;
-  }
-
   .journey-timeline::before {
     left: 1rem;
   }
