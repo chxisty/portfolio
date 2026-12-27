@@ -1,75 +1,122 @@
 import React from 'react';
-import { Code2, Brain, Wrench, Shield } from 'lucide-react';
+import {
+  Code2,
+  Sparkles,
+  Database,
+  Brain,
+  Wrench,
+  Activity,
+} from 'lucide-react';
+
+const SKILL_CATEGORIES = [
+  {
+    title: 'Programming',
+    icon: Code2,
+    skills: ['Python', 'JavaScript', 'Java', 'C', 'SQL'],
+  },
+  {
+    title: 'Generative AI & Agentic AI',
+    icon: Sparkles,
+    skills: [
+      'LLMs',
+      'Prompt Engineering',
+      'Context Engineering',
+      'Tool Calling',
+      'Agentic AI',
+      'LangChain',
+      'LangGraph',
+      'MCP',
+      'Multi-Agent Systems',
+    ],
+  },
+  {
+    title: 'RAG & Data Engineering',
+    icon: Database,
+    skills: [
+      'RAG',
+      'Embeddings',
+      'Hybrid Search',
+      'Vector Databases',
+      'pgvector',
+      'PostgreSQL',
+      'Text-to-SQL',
+      'OCR',
+      'Retrieval Evaluation',
+    ],
+  },
+  {
+    title: 'Machine Learning',
+    icon: Brain,
+    skills: [
+      'Machine Learning',
+      'Deep Learning',
+      'Computer Vision',
+      'NLP',
+      'Scikit-learn',
+      'OpenCV',
+      'Pandas',
+      'NumPy',
+    ],
+  },
+  {
+    title: 'Development',
+    icon: Wrench,
+    skills: [
+      'FastAPI',
+      'React',
+      'Next.js',
+      'Node.js',
+      'Express',
+      'Tailwind CSS',
+      'Git',
+      'GitHub',
+    ],
+  },
+  {
+    title: 'Production AI & Infrastructure',
+    icon: Activity,
+    skills: [
+      'LLMOps',
+      'Tracing',
+      'Observability',
+      'Evaluation',
+      'Guardrails',
+      'Docker',
+      'Linux',
+      'Splunk',
+    ],
+  },
+];
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      title: 'Programming Languages',
-      icon: <Code2 size={22} className="gradient-text" />,
-      skills: ['Python', 'Java', 'SQL', 'C', 'JavaScript'],
-    },
-    {
-      title: 'AI & Machine Learning',
-      icon: <Brain size={22} className="gradient-text" />,
-      skills: [
-        'Machine Learning',
-        'NLP',
-        'LLMs & RAG',
-        'Computer Vision',
-        'TensorFlow',
-        'Scikit-Learn',
-        'Pandas',
-        'NumPy',
-        'OpenCV',
-      ],
-    },
-    {
-      title: 'Frameworks & Systems',
-      icon: <Wrench size={22} className="gradient-text" />,
-      skills: [
-        'FastAPI',
-        'Next.js',
-        'PostgreSQL',
-        'Supabase',
-        'Firebase',
-        'Docker',
-        'Git & GitHub',
-      ],
-    },
-    {
-      title: 'Security & Lab Monitoring',
-      icon: <Shield size={22} className="gradient-text" />,
-      skills: [
-        'Splunk Enterprise',
-        'Windows Server',
-        'Ubuntu & Kali Linux',
-        'OPNsense Firewall',
-        'Syslog Forwarding',
-      ],
-    },
-  ];
-
   return (
-    <section id="skills" className="section container">
+    <section id="skills" className="section container" aria-labelledby="skills-heading">
       <span className="section-label">Capabilities</span>
-      <h2 className="section-title">Technical Expertise</h2>
+      <h2 id="skills-heading" className="section-title">
+        Technical Skills
+      </h2>
 
       <div className="skills-grid">
-        {skillCategories.map((category, index) => (
-          <div key={index} className="glass-card skill-category">
-            <h3 className="skill-category-title">
-              {category.icon}
-              <span>{category.title}</span>
-            </h3>
-            <div className="skill-tags">
-              {category.skills.map((skill, i) => (
-                <span key={i} className="pill-tag interactive">
-                  {skill}
+        {SKILL_CATEGORIES.map((category) => {
+          const IconComponent = category.icon;
+          return (
+            <div key={category.title} className="glass-card skill-category">
+              <h3 className="skill-category-title">
+                <span className="skill-icon-box" aria-hidden="true">
+                  <IconComponent size={19} />
                 </span>
-              ))}
+                <span>{category.title}</span>
+              </h3>
+              <ul className="skill-tags" aria-label={category.title}>
+                {category.skills.map((skill) => (
+                  <li key={skill} className="pill-tag interactive">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

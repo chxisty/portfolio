@@ -1,45 +1,57 @@
 import React from 'react';
+import { GraduationCap } from 'lucide-react';
+
+const EDUCATION_LIST = [
+  {
+    institution: 'Providence College of Engineering, Chengannur, Kerala',
+    degree: 'B.Tech Computer Science and Engineering — Artificial Intelligence',
+    period: 'Expected Graduation: 2027 (2023 – 2027)',
+    highlights:
+      'Focused on Generative AI, Machine Learning, Computer Vision, Deep Learning, and Software Engineering.',
+  },
+  {
+    institution: 'APJ Abdul Kalam Technological University (KTU)',
+    degree: 'Bachelor of Technology — Computer Science and Engineering (AI)',
+    period: '2023 – 2027',
+    highlights:
+      'Affiliating university curriculum covering Data Structures, Algorithms, Database Management Systems, Operating Systems, and AI foundations.',
+  },
+];
 
 const Education = () => {
-  const educationList = [
-    {
-      institution: 'Providence College of Engineering',
-      degree: "Bachelor's degree, Computer Science Engineering with AI",
-      period: 'Sep 2023 - Jul 2027',
-      highlights: 'Focus on Machine Learning, Computer Vision, Deep Learning, and Software Engineering.',
-    },
-    {
-      institution: 'APJ Abdul Kalam Technological University (KTU)',
-      degree: 'Bachelor of Engineering - BE, Computer Science with AI',
-      period: 'Sep 2023 - Jul 2027',
-      highlights: 'Comprehensive CS curriculum covering Data Structures, Algorithms, DBMS, and AI Architecture.',
-    },
-  ];
-
   return (
-    <section id="education" className="section container">
+    <section
+      id="education"
+      className="section container"
+      aria-labelledby="education-heading"
+    >
       <span className="section-label">Academics</span>
-      <h2 className="section-title">Academic Journey</h2>
+      <h2 id="education-heading" className="section-title">
+        Education
+      </h2>
 
       <div className="timeline">
-        {educationList.map((edu, idx) => (
-          <div key={idx} className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="glass-card timeline-card">
+        {EDUCATION_LIST.map((edu) => (
+          <div key={edu.institution} className="timeline-item">
+            <div className="timeline-dot" aria-hidden="true"></div>
+            <article className="glass-card timeline-card">
               <div className="timeline-header">
-                <div>
-                  <h3 className="timeline-title">{edu.institution}</h3>
-                  <p className="timeline-subtitle">{edu.degree}</p>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <span className="pill-tag">Education</span>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--text-dim)', fontWeight: '600' }}>
-                    {edu.period}
+                <div className="timeline-title-group">
+                  <span className="skill-icon-box" aria-hidden="true">
+                    <GraduationCap size={18} />
                   </span>
+                  <div>
+                    <h3 className="timeline-title">{edu.institution}</h3>
+                    <p className="timeline-subtitle">{edu.degree}</p>
+                  </div>
+                </div>
+                <div className="timeline-meta">
+                  <span className="pill-tag">Education</span>
+                  <span className="timeline-period">{edu.period}</span>
                 </div>
               </div>
               <p className="timeline-desc">{edu.highlights}</p>
-            </div>
+            </article>
           </div>
         ))}
       </div>

@@ -10,10 +10,14 @@ const Contact = () => {
 
   const emailAddress = 'christymarryageorge@gmail.com';
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(emailAddress);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Fallback ignored if clipboard unavailable
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -25,31 +29,40 @@ const Contact = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           message: formData.message,
-          _subject: `New Portfolio Message from ${formData.name}`
-        })
+          _subject: `New Portfolio Message from ${formData.name}`,
+        }),
       });
 
       if (response.ok) {
         setSubmitted(true);
         setFormData({ name: '', email: '', message: '' });
       } else {
-        // Fallback: open pre-filled Gmail compose
         window.open(
-          `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${encodeURIComponent('Portfolio Message from ' + formData.name)}&body=${encodeURIComponent(formData.message + '\n\nSender Email: ' + formData.email)}`,
-          '_blank'
+          `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${encodeURIComponent(
+            'Portfolio Message from ' + formData.name
+          )}&body=${encodeURIComponent(
+            formData.message + '\n\nSender Email: ' + formData.email
+          )}`,
+          '_blank',
+          'noopener,noreferrer'
         );
         setSubmitted(true);
       }
-    } catch (error) {
+    } catch {
       window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${encodeURIComponent('Portfolio Message from ' + formData.name)}&body=${encodeURIComponent(formData.message + '\n\nSender Email: ' + formData.email)}`,
-        '_blank'
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}&su=${encodeURIComponent(
+          'Portfolio Message from ' + formData.name
+        )}&body=${encodeURIComponent(
+          formData.message + '\n\nSender Email: ' + formData.email
+        )}`,
+        '_blank',
+        'noopener,noreferrer'
       );
       setSubmitted(true);
     } finally {
@@ -58,51 +71,62 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section container">
+    <section
+      id="contact"
+      className="section container"
+      aria-labelledby="contact-heading"
+    >
       <span className="section-label">Connect</span>
-      <h2 className="section-title">Let's Work Together</h2>
+      <h2 id="contact-heading" className="section-title">
+        Let&apos;s Work Together
+      </h2>
 
       <div className="contact-grid">
         {/* Contact Info Column */}
         <div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.7', marginBottom: '1.5rem' }}>
-            Open to internship opportunities, research collaborations, and technical discussions around AI, ML, and software engineering. Feel free to reach out anytime!
+          <p className="contact-intro">
+            Open to opportunities in Generative AI engineering, Agentic AI development, AI application engineering, and software development. Feel free to reach out for roles, collaborations, or technical discussions.
           </p>
 
           <div className="contact-info-list">
             <div className="glass-card contact-info-item">
-              <div className="contact-icon">
-                <Mail size={22} />
+              <div className="contact-icon" aria-hidden="true">
+                <Mail size={20} />
               </div>
               <div className="contact-details">
                 <span>Email</span>
                 <strong>{emailAddress}</strong>
               </div>
-              <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+              <div className="contact-item-actions">
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=christymarryageorge@gmail.com"
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="copy-btn"
-                  style={{ textDecoration: 'none', color: 'var(--text-main)', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
                   title="Compose Email in Gmail"
                 >
-                  <Mail size={13} /> Email
+                  <Mail size={13} aria-hidden="true" /> Email
                 </a>
                 <button
+                  type="button"
                   className="copy-btn"
                   onClick={handleCopyEmail}
                   title="Copy Email Address"
+                  aria-label="Copy email address"
                 >
-                  {copied ? <Check size={14} color="#10b981" /> : <Copy size={14} />}
-                  {copied ? ' Copied' : ' Copy'}
+                  {copied ? (
+                    <Check size={14} className="icon-success" aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )}
+                  {copied ? 'Copied' : 'Copy'}
                 </button>
               </div>
             </div>
 
             <div className="glass-card contact-info-item">
-              <div className="contact-icon">
-                <MapPin size={22} />
+              <div className="contact-icon" aria-hidden="true">
+                <MapPin size={20} />
               </div>
               <div className="contact-details">
                 <span>Location</span>
@@ -111,47 +135,54 @@ const Contact = () => {
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '2rem' }}>
+          <div className="contact-socials">
             <a
               href="https://www.linkedin.com/in/christy-marrya-george/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="shimmer-btn shimmer-btn-secondary"
             >
-              <FaLinkedin size={18} /> LinkedIn
+              <FaLinkedin size={17} aria-hidden="true" /> LinkedIn
             </a>
             <a
               href="https://github.com/chxisty"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="shimmer-btn shimmer-btn-secondary"
             >
-              <FaGithub size={18} /> GitHub
+              <FaGithub size={17} aria-hidden="true" /> GitHub
             </a>
           </div>
         </div>
 
         {/* Form Column */}
         <div className="glass-card contact-form-card">
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', marginBottom: '1.5rem' }}>
-            Send a Message
-          </h3>
+          <h3 className="contact-form-title">Send a Message</h3>
 
           {submitted ? (
-            <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
-              <div style={{ display: 'inline-flex', padding: '1rem', background: 'rgba(16, 185, 129, 0.1)', borderRadius: '50%', marginBottom: '1rem', color: '#10b981' }}>
-                <Check size={32} />
+            <div className="contact-success" role="status" aria-live="polite">
+              <div className="contact-success-icon" aria-hidden="true">
+                <Check size={30} />
               </div>
-              <h4 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Message Sent!</h4>
-              <p style={{ color: 'var(--text-muted)' }}>
-                Thank you for reaching out. Christy will get back to you shortly!
-              </p>
+              <h4>Message Sent!</h4>
+              <p>Thank you for reaching out. Christy will get back to you shortly.</p>
+              <button
+                type="button"
+                className="copy-btn contact-reset-btn"
+                onClick={() => setSubmitted(false)}
+              >
+                Send another message
+              </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label className="form-label">Your Name</label>
+                <label className="form-label" htmlFor="contact-name">
+                  Your Name
+                </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
                   required
                   placeholder="e.g. Alex Rivera"
@@ -162,8 +193,12 @@ const Contact = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Email Address</label>
+                <label className="form-label" htmlFor="contact-email">
+                  Email Address
+                </label>
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
                   required
                   placeholder="alex@example.com"
@@ -174,18 +209,27 @@ const Contact = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Message</label>
+                <label className="form-label" htmlFor="contact-message">
+                  Message
+                </label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   required
-                  placeholder="Tell me about your project or opportunity..."
+                  placeholder="Tell me about your role, project, or opportunity..."
                   className="form-textarea"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 ></textarea>
               </div>
 
-              <button type="submit" disabled={isSubmitting} className="shimmer-btn" style={{ width: '100%', justifyContent: 'center', opacity: isSubmitting ? 0.7 : 1 }}>
-                <Send size={18} /> {isSubmitting ? 'Sending Message...' : 'Send Message'}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="shimmer-btn contact-submit-btn"
+              >
+                <Send size={17} aria-hidden="true" />
+                {isSubmitting ? 'Sending Message...' : 'Send Message'}
               </button>
             </form>
           )}
