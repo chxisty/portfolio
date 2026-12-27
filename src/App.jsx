@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Info, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -19,8 +18,6 @@ function App() {
       return 'dark';
     }
   });
-  const [resumeNotice, setResumeNotice] = useState(false);
-  const noticeTimerRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -35,26 +32,8 @@ function App() {
     }
   }, [theme]);
 
-  useEffect(() => {
-    return () => {
-      if (noticeTimerRef.current) {
-        clearTimeout(noticeTimerRef.current);
-      }
-    };
-  }, []);
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const handleResumeMissing = () => {
-    setResumeNotice(true);
-    if (noticeTimerRef.current) {
-      clearTimeout(noticeTimerRef.current);
-    }
-    noticeTimerRef.current = setTimeout(() => {
-      setResumeNotice(false);
-    }, 6500);
   };
 
   return (
@@ -64,14 +43,10 @@ function App() {
       </a>
 
       <AmbientCanvas theme={theme} />
-      <Navbar
-        theme={theme}
-        toggleTheme={toggleTheme}
-        onResumeMissing={handleResumeMissing}
-      />
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       <main id="main-content">
-        <Hero onResumeMissing={handleResumeMissing} />
+        <Hero />
         <About />
         <Fellowship />
         <Projects />
@@ -80,34 +55,6 @@ function App() {
         <Education />
         <Contact />
       </main>
-
-      {resumeNotice && (
-        <div
-          className="resume-toast"
-          role="status"
-          aria-live="polite"
-        >
-          <Info size={18} aria-hidden="true" className="resume-toast-icon" />
-          <div className="resume-toast-text">
-            <strong>Resume PDF pending upload</strong>
-            <span>
-              <code>public/resume.pdf</code> has not been added yet. You can reach out via{' '}
-              <a href="#contact" onClick={() => setResumeNotice(false)}>
-                Contact
-              </a>{' '}
-              to request a copy.
-            </span>
-          </div>
-          <button
-            type="button"
-            className="resume-toast-close"
-            onClick={() => setResumeNotice(false)}
-            aria-label="Dismiss notification"
-          >
-            <X size={16} aria-hidden="true" />
-          </button>
-        </div>
-      )}
 
       <footer className="footer">
         <div className="container footer-inner">

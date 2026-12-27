@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Menu, X, Download } from 'lucide-react';
+import { Sun, Moon, Menu, X, FileText, ExternalLink } from 'lucide-react';
 import logoImg from '../assets/logo.jpg';
-import { RESUME_PATH, RESUME_FILENAME, handleResumeDownload } from '../utils/resume';
+import { RESUME_PATH } from '../utils/resume';
 
 const NAV_LINKS = [
   { name: 'About', href: '#about' },
@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { name: 'Contact', href: '#contact' },
 ];
 
-const Navbar = ({ theme, toggleTheme, onResumeMissing }) => {
+const Navbar = ({ theme, toggleTheme }) => {
   const [activeSection, setActiveSection] = useState('about');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -53,9 +53,8 @@ const Navbar = ({ theme, toggleTheme, onResumeMissing }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const onResumeClick = (e) => {
+  const closeMobileMenu = () => {
     setMobileMenuOpen(false);
-    handleResumeDownload(e, onResumeMissing);
   };
 
   return (
@@ -97,13 +96,14 @@ const Navbar = ({ theme, toggleTheme, onResumeMissing }) => {
             <div className="nav-actions">
               <a
                 href={RESUME_PATH}
-                download={RESUME_FILENAME}
-                onClick={onResumeClick}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="nav-resume-btn"
-                title="Download Resume (PDF)"
+                title="View Resume (PDF) in a new tab"
+                aria-label="View Resume PDF in a new tab"
               >
-                <Download size={15} aria-hidden="true" />
-                <span>Resume</span>
+                <FileText size={15} aria-hidden="true" />
+                <span>View Resume</span>
               </a>
 
               <button
@@ -153,12 +153,14 @@ const Navbar = ({ theme, toggleTheme, onResumeMissing }) => {
             ))}
             <a
               href={RESUME_PATH}
-              download={RESUME_FILENAME}
-              onClick={onResumeClick}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMobileMenu}
               className="shimmer-btn mobile-resume-btn"
+              aria-label="View Resume PDF in a new tab"
             >
-              <Download size={16} aria-hidden="true" />
-              Download Resume
+              <ExternalLink size={16} aria-hidden="true" />
+              View Resume
             </a>
           </div>
         )}

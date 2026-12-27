@@ -2,9 +2,9 @@ import React from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import { Sparkles, Download, Award, ShieldAlert, GraduationCap, Cpu, Workflow, Layers, Code2 } from 'lucide-react';
 import profileImg from '../assets/profile.jpg';
-import { RESUME_PATH, RESUME_FILENAME, handleResumeDownload } from '../utils/resume';
+import { RESUME_PATH, RESUME_FILENAME } from '../utils/resume';
 
-const Hero = ({ onResumeMissing }) => {
+const Hero = () => {
   return (
     <section id="top" className="hero container" aria-label="Introduction">
       <div className="hero-content">
@@ -48,7 +48,6 @@ const Hero = ({ onResumeMissing }) => {
           <a
             href={RESUME_PATH}
             download={RESUME_FILENAME}
-            onClick={(e) => handleResumeDownload(e, onResumeMissing)}
             className="shimmer-btn shimmer-btn-outline"
           >
             <Download size={17} aria-hidden="true" />

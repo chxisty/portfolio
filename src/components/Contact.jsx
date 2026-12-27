@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Copy, Check, Send } from 'lucide-react';
+import { Mail, MapPin, Copy, Check, Send, ExternalLink } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { RESUME_PATH } from '../utils/resume';
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
@@ -151,6 +152,15 @@ const Contact = () => {
               className="shimmer-btn shimmer-btn-secondary"
             >
               <FaGithub size={17} aria-hidden="true" /> GitHub
+            </a>
+            <a
+              href={RESUME_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shimmer-btn shimmer-btn-outline"
+              aria-label="View Resume PDF in a new tab"
+            >
+              <ExternalLink size={16} aria-hidden="true" /> View Resume
             </a>
           </div>
         </div>
