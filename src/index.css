@@ -689,7 +689,7 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-bottom: 1rem;
+  padding-bottom: 2.5rem;
 }
 
 .hero-avatar-frame {
@@ -751,18 +751,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .floating-badge.badge-bottom {
-  bottom: 1.5rem;
+  bottom: 4.5rem;
   left: -1rem;
   animation-delay: -2.5s;
 }
 
 .floating-badge.badge-fellowship {
-  bottom: -2.35rem;
+  bottom: -0.35rem;
   left: 0;
   right: 0;
   margin-inline: auto;
   width: fit-content;
-  max-width: calc(100% + 1rem);
+  max-width: calc(100% + 1.5rem);
+  padding: 0.65rem 1.05rem;
   border-color: rgba(34, 211, 238, 0.32);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24), 0 0 22px rgba(6, 182, 212, 0.16);
   animation-duration: 5.5s;
@@ -2218,10 +2219,11 @@ h1, h2, h3, h4, h5, h6 {
 
   .floating-badge.badge-bottom {
     left: 0.25rem;
+    bottom: 4.5rem;
   }
 
   .floating-badge.badge-fellowship {
-    bottom: -2.25rem;
+    bottom: -0.25rem;
   }
 
   .split-section,
